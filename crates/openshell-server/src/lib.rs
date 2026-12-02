@@ -857,6 +857,11 @@ pub(crate) async fn run_server(
         .transpose()
         .map_err(|error| Error::config(format!("middleware registration failed: {error}")))?
         .unwrap_or_default();
+    #[cfg(feature = "relay-middleware")]
+    let builtin_middleware = openshell_supervisor_middleware_builtins::relay::gateway_services()
+        .map_err(|error| Error::config(error.to_string()))?;
+    #[cfg(not(feature = "relay-middleware"))]
+    let builtin_middleware = openshell_supervisor_middleware_builtins::services();
     let mut gateway_extension_credentials = Vec::new();
     let middleware_registry = Arc::new(
         if let Some(issuer) = extension_jwt_issuer.as_ref() {
@@ -875,17 +880,13 @@ pub(crate) async fn run_server(
                 }
             }
             MiddlewareRegistry::connect_services_authenticated(
-                openshell_supervisor_middleware_builtins::services(),
+                builtin_middleware,
                 middleware_registrations,
                 &slots,
             )
             .await
         } else {
-            MiddlewareRegistry::connect_services(
-                openshell_supervisor_middleware_builtins::services(),
-                middleware_registrations,
-            )
-            .await
+            MiddlewareRegistry::connect_services(builtin_middleware, middleware_registrations).await
         }
         .map_err(|error| Error::config(format!("middleware registration failed: {error}")))?,
     );

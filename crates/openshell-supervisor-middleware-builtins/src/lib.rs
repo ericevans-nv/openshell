@@ -4,6 +4,8 @@
 //! First-party in-process supervisor middleware implementations.
 
 mod regex;
+#[cfg(feature = "relay-middleware")]
+pub mod relay;
 
 use std::sync::Arc;
 
@@ -21,7 +23,10 @@ pub use regex::{NAME as BUILTIN_REGEX, RegexConfig, RegexMode};
 
 /// Return the first-party services that the gateway and supervisor install.
 pub fn services() -> Vec<Arc<dyn InProcessMiddleware>> {
-    vec![Arc::new(BuiltinMiddlewareService)]
+    let services: Vec<Arc<dyn InProcessMiddleware>> = vec![Arc::new(BuiltinMiddlewareService)];
+    #[cfg(feature = "relay-middleware")]
+    let services = services.into_iter().chain(relay::callbacks()).collect();
+    services
 }
 
 /// Resolve and validate a first-party config before the supervisor has selected

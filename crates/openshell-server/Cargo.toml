@@ -120,6 +120,7 @@ arc-swap = "1"
 notify = "8"
 
 [features]
+relay-middleware = ["openshell-supervisor-middleware-builtins/relay-middleware"]
 default = ["telemetry"]
 # Opt-in bundle for experimental features; stable builds leave it off.
 experimental = ["openshell-policy/experimental"]

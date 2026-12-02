@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+manifest_version = 1
+
+[plugin]
+id = "example.python_customer_id"
+kind = "worker"
+
+[compat]
+relay = ">=1.0.0,<2.0"
+worker_protocol = "nvidia.nemo.relay.worker.v1"
+
+[defaults]
+enabled = false
+
+[capabilities]
+items = ["plugin_worker"]
+
+[source]
+manifest_root = "."
+artifact = "openshell_redaction_worker.py"
+
+[integrity]
+sha256 = "sha256:@SHA256@"
+signature = "artifact.sig"
+
+[load]
+runtime = "python"
+entrypoint = "openshell_redaction_worker:main"

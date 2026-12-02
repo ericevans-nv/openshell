@@ -4,6 +4,7 @@
 [workspace]
 resolver = "2"
 members = ["crates/*", "tests/policy-conformance"]
+exclude = ["third_party/relay"]
 
 [workspace.package]
 version = "0.0.0"
@@ -13,6 +14,10 @@ license = "Apache-2.0"
 repository = "https://github.com/ai-openshell/openshell"
 
 [workspace.dependencies]
+# Relay request middleware is opt-in. Use one pinned upstream source for all Relay crates.
+nemo-relay = { git = "https://github.com/NVIDIA/NeMo-Relay.git", rev = "61d956ed538fe0879b4e4b94b65c0d8fa47d5008" }
+nemo-relay-types = { git = "https://github.com/NVIDIA/NeMo-Relay.git", rev = "61d956ed538fe0879b4e4b94b65c0d8fa47d5008" }
+
 # Product backend selection. Consumer crates inherit this choice.
 openshell-crypto = { path = "crates/openshell-crypto", default-features = false, features = ["aws-lc"] }
 # Async runtime
@@ -167,6 +172,12 @@ signal-hook = "0.3"
 
 # SMT solver (system libz3 by default; opt into vendored source or a prebuilt release)
 z3 = "0.22"
+
+# Keep the named request intercept prototype in this branch. The SDK and the
+# plugin host must use the same patched runtime and callback registry.
+[patch."https://github.com/NVIDIA/NeMo-Relay.git"]
+nemo-relay = { path = "third_party/relay/crates/sdk" }
+nemo-relay-runtime = { path = "third_party/relay/crates/runtime" }
 
 [workspace.lints.rust]
 unsafe_code = "warn"

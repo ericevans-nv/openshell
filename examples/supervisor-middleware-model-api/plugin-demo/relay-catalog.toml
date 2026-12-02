@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[[request_intercepts]]
+name = "redact-customer-id-python"
+plugin_id = "example.python_customer_id"
+intercept = "redact-customer-id"
+policy_config = true

@@ -1,0 +1,51 @@
+{
+  "model": "fixture-messages",
+  "max_tokens": 256,
+  "stream": true,
+  "system": "You are testing a synthetic reference TEST-CUSTOMER-001. Reply briefly.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Earlier user message TEST-CUSTOMER-001."
+    },
+    {
+      "role": "assistant",
+      "content": "Earlier assistant message TEST-CUSTOMER-001."
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "References TEST-CUSTOMER-001 and TEST-CUSTOMER-002. Confirm TEST-CUSTOMER-001 and TEST-CUSTOMER-002. Reply OK."
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "deploy",
+      "description": "Propose a deployment target for inspection.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "enum": [
+              "staging",
+              "production"
+            ]
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "tool",
+    "name": "deploy"
+  }
+}

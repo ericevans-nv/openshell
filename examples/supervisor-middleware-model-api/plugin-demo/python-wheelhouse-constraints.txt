@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Linux x86-64, CPython 3.12. Build nemo-relay-plugin from the pinned Relay revision.
+grpcio==1.86.0
+grpcio-health-checking==1.86.0
+packaging==26.4
+protobuf==7.36.2
+protobuf-py==0.7.0
+protobuf-py-ext==0.7.0
+protobuf-py-pure==0.7.0
+protovalidate==2.1.0
+setuptools==84.2.1
+typing-extensions==4.16.0
+wheel==0.48.0

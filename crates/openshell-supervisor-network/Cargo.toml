@@ -65,6 +65,9 @@ uuid = { workspace = true }
 webpki-roots = { workspace = true, optional = true }
 
 [features]
+relay-middleware = ["openshell-supervisor-middleware-builtins/relay-middleware"]
+relay-plugins = ["openshell-supervisor-middleware-builtins/relay-plugins", "relay-middleware"]
+relay-plugin-smoke = ["relay-plugins", "openshell-supervisor-middleware-builtins/relay-plugin-smoke"]
 # Engine-neutral fixtures for the policy conformance suite.
 test-support = []
 default = ["bundled-ca-roots"]

@@ -64,6 +64,8 @@ tracing-subscriber = { workspace = true }
 uuid = { workspace = true }
 
 [features]
+relay-middleware = ["openshell-supervisor-middleware-builtins/relay-middleware"]
+relay-plugins = ["openshell-supervisor-middleware-builtins/relay-plugins"]
 default = ["telemetry", "bundled-ca-roots"]
 # Opt-in bundle for experimental features; stable builds leave it off.
 experimental = [

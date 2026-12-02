@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openshell-relay-redaction-worker-example"
+version = "0.0.0"
+requires-python = ">=3.11"
+dependencies = ["nemo-relay-plugin==1.0.0"]
+
+[tool.setuptools]
+py-modules = ["openshell_redaction_worker"]

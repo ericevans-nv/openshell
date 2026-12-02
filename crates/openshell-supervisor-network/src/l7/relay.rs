@@ -4907,6 +4907,9 @@ mod trace_tests {
 
 #[cfg(test)]
 mod tests {
+    #[cfg(feature = "relay-middleware")]
+    mod relay_plugin_redaction_demo;
+
     use super::*;
     use crate::opa::OpaEngine;
     use crate::policy_types::NetworkInput;

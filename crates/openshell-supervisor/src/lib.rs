@@ -4474,25 +4474,34 @@ async fn connect_middleware_registry(
     services: &[openshell_core::proto::SupervisorMiddlewareService],
     authentication: &MiddlewareAuthentication,
 ) -> Result<openshell_supervisor_middleware::MiddlewareRegistry> {
+    let builtin_middleware = in_process_middleware_services().await?;
     if authentication.enabled {
         openshell_supervisor_middleware::MiddlewareRegistry::connect_services_authenticated(
-            openshell_supervisor_middleware_builtins::services(),
+            builtin_middleware,
             services.to_vec(),
             &authentication.credentials,
         )
         .await
     } else {
         openshell_supervisor_middleware::MiddlewareRegistry::connect_services(
-            openshell_supervisor_middleware_builtins::services(),
+            builtin_middleware,
             services.to_vec(),
         )
         .await
     }
 }
 
+async fn in_process_middleware_services()
+-> Result<Vec<Arc<dyn openshell_core::middleware::InProcessMiddleware>>> {
+    #[cfg(feature = "relay-plugins")]
+    return openshell_supervisor_middleware_builtins::relay::supervisor_services().await;
+    #[cfg(not(feature = "relay-plugins"))]
+    Ok(openshell_supervisor_middleware_builtins::services())
+}
+
 async fn install_builtin_middleware_registry(engine: &PolicyEngine) -> Result<()> {
     let registry = openshell_supervisor_middleware::MiddlewareRegistry::connect_services(
-        openshell_supervisor_middleware_builtins::services(),
+        in_process_middleware_services().await?,
         Vec::new(),
     )
     .await?;

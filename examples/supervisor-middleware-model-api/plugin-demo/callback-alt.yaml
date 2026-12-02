@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+version: 1
+network_middlewares:
+  model-request-check:                  # Name of this sandbox policy attachment.
+    middleware: redact-customer-id  # Registered check to invoke.
+    config:
+      reference: TEST-CUSTOMER-002
+      replacement: "[ALT_CUSTOMER_REF]"
+    on_error: fail_closed               # Block forwarding if the check fails.
+    endpoints:                         # Existing OpenShell destination selector.
+      include: [chat.example]
+network_policies:
+  model-requests:
+    endpoints:
+      - host: chat.example
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: {method: POST, path: /v1/chat/completions}
+    binaries:
+      - path: /usr/bin/curl

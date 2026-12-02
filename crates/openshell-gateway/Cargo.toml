@@ -39,6 +39,7 @@ tracing = { workspace = true, optional = true }
 openshell-driver-mxc = { path = "../openshell-driver-mxc", optional = true }
 
 [features]
+relay-middleware = ["openshell-server/relay-middleware"]
 default = ["telemetry", "in-tree-compute-drivers"]
 # Opt-in bundle for experimental features; stable builds leave it off.
 experimental = ["openshell-server/experimental"]

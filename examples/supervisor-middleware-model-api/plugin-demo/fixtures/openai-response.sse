@@ -1,0 +1,10 @@
+data: {"id":"chat-fixture","object":"chat.completion.chunk","created":1,"model":"fixture-chat","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"call_fixture","type":"function","function":{"name":"deploy","arguments":""}}]},"finish_reason":null}]}
+
+data: {"id":"chat-fixture","object":"chat.completion.chunk","created":1,"model":"fixture-chat","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"{\"target\":\"stag"}}]},"finish_reason":null}]}
+
+data: {"id":"chat-fixture","object":"chat.completion.chunk","created":1,"model":"fixture-chat","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"ing\"}"}}]},"finish_reason":null}]}
+
+data: {"id":"chat-fixture","object":"chat.completion.chunk","created":1,"model":"fixture-chat","choices":[{"index":0,"delta":{},"finish_reason":"tool_calls"}]}
+
+data: [DONE]
+

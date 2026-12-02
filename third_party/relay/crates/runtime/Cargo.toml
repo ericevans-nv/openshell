@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[package]
+name = "nemo-relay-runtime"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Execution engine, scopes, registries, and continuation handling for NeMo Relay."
+readme = "README.md"
+
+[lints]
+workspace = true
+
+[dependencies]
+# First-party crates.
+nemo-relay-codecs.workspace = true
+nemo-relay-types.workspace = true
+
+# Third-party dependencies.
+bitflags = { workspace = true, features = ["serde"] }
+chrono = { workspace = true, default-features = true, features = ["serde"] }
+futures-util.workspace = true
+log = { workspace = true, features = ["kv", "kv_serde"] }
+opentelemetry = { workspace = true, features = ["trace", "logs", "metrics"] }
+opentelemetry_sdk = { workspace = true, features = ["trace"] }
+serde = { workspace = true, features = ["derive", "rc"] }
+serde_json.workspace = true
+shell-words.workspace = true
+strum = { workspace = true, features = ["derive"] }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros", "sync", "time", "io-util", "net", "process"] }
+tokio-stream = { workspace = true, features = ["sync", "net"] }
+typed-builder.workspace = true
+uuid = { workspace = true, features = ["v7", "serde"] }
